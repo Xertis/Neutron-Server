@@ -21,11 +21,13 @@ function self.on_block_update(blockid, x, y, z, playerid)
     local buffer = api.protocol.create_databuffer()
     buffer:put_packet(api.protocol.build_packet("server", api.protocol.ServerMsg.BlockChanged, data))
 
+    local ch_x, ch_z = math.floor(x / 16), math.floor(z / 16)
+
     api.server_echo.put_event(
         function(client)
             if client.active ~= true then return end
 
-            if not api.chunks_manager.is_loaded(client.player, math.floor(x / 16), math.floor(z / 16)) then
+            if not api.chunks_manager.is_loaded(client.player, ch_x, ch_z) then
                 return
             end
 
@@ -73,7 +75,3 @@ end
 function on_block_broken(...)
     self.on_block_update(...)
 end
-
-events.on("server:block_interact", function(...)
-    self.on_block_update(...)
-end)
