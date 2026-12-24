@@ -84,6 +84,9 @@ local function main()
         app.tick()
         perform_task.process()
         timeout_executor.process()
+
+        events.emit("server:before_main_tick")
+
         server:tick()
 
         events.emit("server:main_tick")

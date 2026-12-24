@@ -3,21 +3,14 @@ local protocol = import "net/protocol/protocol"
 local chunks_manager = import "core/sandbox/managers/chunks"
 
 local global_block = _G["block"]
-PACK_ENV["block"] = {
+PACK_ENV["block"] = setmetatable({
     set = global_block.set,
     set_rotation = global_block.set_rotation,
     set_states = global_block.set_states,
     set_user_bits = global_block.set_user_bits,
     set_variant = global_block.set_variant
-}
-setmetatable(PACK_ENV["block"], {
-    __index = function(t, key)
-        local val = rawget(t, key)
-        if val ~= nil then
-            return val
-        end
-        return global_block[key]
-    end
+}, {
+    __index = global_block
 })
 
 local to_update = {}
@@ -29,7 +22,7 @@ local function update(x, y, z)
     end
 end
 
-events.on("server:main_tick", function()
+events.on("server:before_main_tick", function()
     if not next(to_update) then return end
 
     local pending = to_update
