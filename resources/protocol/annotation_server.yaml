@@ -5,20 +5,20 @@
 BlockPosition:
   fields:
     x: int32
-    y: uint8
+    y: int16
     z: int32
+
+BlockRegionPosition:
+  fields:
+    x: int8
+    y: int16
+    z: int8
 
 Block:
   fields:
     id: uint16
     state: uint16
     pos: BlockPosition
-
-BlockRegionPosition:
-  fields:
-    x: int8
-    y: uint8
-    z: int8
 
 BlockRegion:
   fields:
