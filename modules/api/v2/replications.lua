@@ -179,7 +179,7 @@ function Replicator:remove_replica(id)
     end
 end
 
-events.on("server:main_tick", function()
+events.on("server:before_main_tick", function()
     for _, replicator in ipairs(REPLICATORS) do
         local schema = replicator._compiled_schema
         local message = replicator._message
