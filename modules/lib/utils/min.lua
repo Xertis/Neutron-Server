@@ -13,6 +13,22 @@ local module = {
     hash = hash
 }
 
+local function reset_content()
+    local saved = {}
+
+    for name, handlers in pairs(events.handlers) do
+        if type(name) == "string" and name:match("^server:[^.]") then
+            saved[name] = handlers
+        end
+    end
+
+    app.reset_content({ "server" })
+
+    for name, handlers in pairs(saved) do
+        events.handlers[name] = handlers
+    end
+end
+
 ---WORLD---
 
 function module.world.preparation_main()
@@ -30,7 +46,7 @@ function module.world.preparation_main()
 
     if not file.exists(world_path .. "/world.json") then
         table.insert(packs, "server")
-        app.reset_content({ "server" })
+        reset_content()
 
         app.config_packs(table.merge(packs, plugins), {})
 
@@ -81,7 +97,7 @@ end
 
 function module.world.open_main()
     logger.log("Discovery of the main world")
-    app.reset_content({ "server" })
+    reset_content()
     app.open_world(CONFIG.game.main_world)
     app.tick()
     metadata.load()
